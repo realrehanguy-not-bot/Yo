@@ -1,9 +1,11 @@
 import subprocess
 import sys
 
-print("File 1 is running...")
+# --- Put all of File 1's code here ---
+print("File 1 is doing its job...")
+x = 10 + 20
+print(f"File 1 finished its calculation: {x}")
 
-# Starts file2.py using the exact same Python interpreter and waits for it to finish
-subprocess.run([sys.executable, "file2.py"])
+# --- Very last line of File 1: Launch File 2 ---
+subprocess.run([sys.executable, "file2.py"], check=True)
 
-print("File 2 has finished! Back to File 1.")
